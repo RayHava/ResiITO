@@ -17,6 +17,7 @@ import PorAprobar from './pages/coordinacion/PorAprobar.jsx'
 import Residencias from './pages/coordinacion/Residencias.jsx'
 import Reportes from './pages/coordinacion/Reportes.jsx'
 import Evaluaciones from './pages/coordinacion/Evaluaciones.jsx'
+import Consumo from './pages/coordinacion/Consumo.jsx'
 
 // Protección de interfaz: oculta pantallas ajenas al rol. La seguridad real
 // está en el backend (verificarToken + permitirRoles en cada ruta).
@@ -50,6 +51,7 @@ export default function App() {
         <Route path="coordinacion/residencias" element={<SoloRol rol="coordinador"><Residencias /></SoloRol>} />
         <Route path="coordinacion/reportes" element={<SoloRol rol="coordinador"><Reportes /></SoloRol>} />
         <Route path="coordinacion/evaluaciones" element={<SoloRol rol="coordinador"><Evaluaciones /></SoloRol>} />
+        <Route path="coordinacion/consumo" element={<SoloRol rol="coordinador"><Consumo /></SoloRol>} />
 
         <Route path="*" element={<NoEncontrada />} />
       </Route>

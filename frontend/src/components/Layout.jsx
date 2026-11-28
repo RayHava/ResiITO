@@ -18,6 +18,7 @@ const NAV = {
     ['/coordinacion/residencias', 'Residencias'],
     ['/coordinacion/reportes', 'Reportes'],
     ['/coordinacion/evaluaciones', 'Evaluaciones'],
+    ['/coordinacion/consumo', 'Consumo'],
   ],
 }
 

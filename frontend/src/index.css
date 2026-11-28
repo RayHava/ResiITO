@@ -910,3 +910,96 @@ input[type='file']::file-selector-button {
   }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- Consumo del servicio ---------- */
+
+.consumo-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.consumo-barra .pestanas { margin-bottom: 0; }
+.en-vivo { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-weight: 600; font-size: var(--t-nota); }
+.en-vivo small { font-weight: 400; color: var(--gris); }
+.punto { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--gris-medio); }
+.punto--vivo { background: var(--naranja); animation: latido 1.6s ease-in-out infinite; }
+@keyframes latido { 50% { box-shadow: 0 0 0 6px rgb(240 125 26 / 0.25); } }
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.indicador {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-hoja);
+  border-top: 4px solid var(--naranja);
+}
+.indicador--alerta { border-top-color: var(--rojo); background: var(--rojo-tinte); }
+.indicador-etiqueta { font-size: var(--t-pequeno); font-weight: 600; color: var(--gris); }
+.indicador-valor { font-size: 2.25rem; font-stretch: 112%; font-weight: 750; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.indicador small { color: var(--gris); font-size: var(--t-pequeno); }
+
+.panel { padding: 1.5rem 1.5rem 1.25rem; margin-bottom: 1.25rem; }
+.panel h2 { margin-bottom: 0.75rem; }
+
+.grafica { margin: 0; }
+.grafica svg { width: 100%; height: 11rem; display: block; }
+.grafica-guia { stroke: var(--linea); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.grafica-eje { stroke: var(--negro); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.grafica-barra { fill: var(--naranja); }
+.grafica-error { fill: var(--rojo); }
+.grafica-texto { font-size: 11px; fill: var(--gris); }
+.grafica figcaption { margin-top: 0.5rem; font-size: var(--t-pequeno); color: var(--gris); }
+.leyenda-error { margin-left: 0.75rem; color: var(--rojo); }
+
+.modulos { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
+.modulo-cabeza { display: flex; justify-content: space-between; gap: 1rem; }
+.modulo-cabeza span { font-variant-numeric: tabular-nums; }
+.modulo-pista { height: 0.7rem; margin: 0.3rem 0; background: var(--fondo); border-radius: 99px; overflow: hidden; }
+.modulo-barra { height: 100%; background: var(--gris-medio); border-radius: 99px; transition: width 0.4s ease; }
+.modulo--lider .modulo-barra { background: var(--naranja); }
+.modulo-pie { color: var(--gris); }
+
+.texto-error { color: var(--rojo); font-weight: 600; }
+.texto-aviso { color: var(--naranja-texto); font-weight: 600; }
+.nowrap { white-space: nowrap; }
+.metodo { font-size: var(--t-pequeno); font-weight: 700; letter-spacing: 0.03em; }
+.panel .tabla th, .panel .tabla td { padding-inline: 0.75rem; }
+.panel code { font-size: 0.875em; word-break: break-all; }
+
+.franja-aviso {
+  padding: 0.75rem 1rem;
+  background: var(--naranja-tinte);
+  color: var(--naranja-texto);
+  border-radius: var(--r-control);
+}
+
+.acceso-celular summary { cursor: pointer; font-weight: 650; font-size: var(--t-sub); }
+.acceso-celular[open] summary { margin-bottom: 0.75rem; }
+.direcciones { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.direcciones li { display: flex; align-items: center; gap: 1rem; }
+.direcciones img { border: 1px solid var(--linea); border-radius: var(--r-control); }
+.direcciones div { display: flex; flex-direction: column; gap: 0.2rem; }
+.direccion { font-size: var(--t-cuerpo); overflow-wrap: anywhere; }
+.direcciones small { color: var(--gris); }
+
+@media (max-width: 900px) {
+  .indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .indicadores { gap: 0.75rem; }
+  .indicador { padding: 0.9rem 1rem; }
+  .indicador-valor { font-size: 1.75rem; }
+  .panel { padding: 1.1rem 1rem; }
+  .grafica svg { height: 9rem; }
+  .direcciones li { flex-direction: column; align-items: flex-start; }
+}
