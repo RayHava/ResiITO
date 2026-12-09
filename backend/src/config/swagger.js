@@ -1,5 +1,6 @@
 
 import swaggerJsdoc from 'swagger-jsdoc';
+import config from './entorno.js';
 
 const options = {
   definition: {
@@ -12,10 +13,10 @@ const options = {
     servers: [
       {
         // En Railway, RAILWAY_PUBLIC_DOMAIN es el dominio público del backend
-        url: process.env.RAILWAY_PUBLIC_DOMAIN
-          ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`
-          : `http://localhost:${process.env.PORT || 3000}`,
-        description: process.env.RAILWAY_PUBLIC_DOMAIN ? 'Producción' : 'Servidor local'
+        url: config.dominioPublico
+          ? `https://${config.dominioPublico}`
+          : `http://localhost:${config.puerto}`,
+        description: config.dominioPublico ? 'Producción' : 'Servidor local'
       }
     ],
     components: {

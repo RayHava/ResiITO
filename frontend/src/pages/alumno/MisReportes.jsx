@@ -11,13 +11,14 @@ import VistaPDF from '../../components/VistaPDF.jsx'
 import Equipo from '../../components/Equipo.jsx'
 import { useAvisos } from '../../components/Avisos.jsx'
 import { faltanDocentes, fecha } from '../../formato.js'
+import { PDF_MAX_MB } from '../../config.js'
 
-const MAX_BYTES = 10 * 1024 * 1024
+const MAX_BYTES = PDF_MAX_MB * 1024 * 1024
 
 function errorArchivo(archivo) {
   if (!archivo?.size) return 'Elige el archivo PDF.'
   if (archivo.type !== 'application/pdf') return 'El reporte debe ser un archivo PDF.'
-  if (archivo.size > MAX_BYTES) return 'El PDF pesa más de 10 MB. Reduce su tamaño e inténtalo de nuevo.'
+  if (archivo.size > MAX_BYTES) return `El PDF pesa más de ${PDF_MAX_MB} MB. Reduce su tamaño e inténtalo de nuevo.`
   return null
 }
 
@@ -119,7 +120,7 @@ export default function MisReportes() {
                       </p>
                     )}
                     <Campo etiqueta="Número de reporte" name="numero_reporte" type="number" min={1} defaultValue={siguiente} required />
-                    <Campo etiqueta="Archivo PDF" name="archivo" type="file" accept="application/pdf" required ayuda="Máximo 10 MB." />
+                    <Campo etiqueta="Archivo PDF" name="archivo" type="file" accept="application/pdf" required ayuda={`Máximo ${PDF_MAX_MB} MB.`} />
                     {error && <p className="error-formulario" role="alert">{error}</p>}
                     <button type="submit" className="boton boton--primario" disabled={enviando}>
                       {enviando ? 'Entregando…' : 'Entregar reporte'}

@@ -42,8 +42,8 @@ export function lugares(v) {
   return libres === 1 ? '1 lugar disponible' : `${libres} lugares disponibles`
 }
 
-// Postulaciones en revisión que un alumno puede tener a la vez (igual que en el backend)
-export const MAX_POSTULACIONES = 3
+// Postulaciones en revisión que un alumno puede tener a la vez (VITE_MAX_POSTULACIONES en el .env)
+export { MAX_POSTULACIONES } from './config.js'
 
 // Los alumnos aceptados en un mismo proyecto forman un equipo; se identifica por el proyecto
 export function codigoEquipo(vacanteId) {

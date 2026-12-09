@@ -2,6 +2,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { INICIO_POR_ROL, useAuth } from '../auth.jsx'
 import Trayecto from '../components/Trayecto.jsx'
 import ListaVacantes from '../components/ListaVacantes.jsx'
+import DescargaApp from '../components/DescargaApp.jsx'
 
 export default function Inicio() {
   const { usuario } = useAuth()
@@ -32,6 +33,8 @@ export default function Inicio() {
           <Trayecto estado="liberada" animado />
         </div>
       </section>
+
+      <DescargaApp />
 
       <ListaVacantes
         accion={() =>

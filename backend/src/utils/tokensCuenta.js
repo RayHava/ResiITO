@@ -1,7 +1,8 @@
 import crypto from 'node:crypto';
+import config from '../config/entorno.js';
 
-export const HORAS_ACTIVACION = 48;
-export const HORAS_RESTABLECIMIENTO = 24;
+export const HORAS_ACTIVACION = config.horasActivacion;
+export const HORAS_RESTABLECIMIENTO = config.horasRestablecimiento;
 
 export const hashToken = (token) =>
   crypto.createHash('sha256').update(token).digest('hex');

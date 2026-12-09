@@ -1,11 +1,12 @@
 import pool, { query } from '../config/database.js';
 import { fechaValida, idValido } from '../utils/validaciones.js';
+import config from '../config/entorno.js';
 
 // Máximo de postulaciones en revisión que un alumno puede tener a la vez
-export const MAX_POSTULACIONES = 3;
+export const MAX_POSTULACIONES = config.maxPostulaciones;
 
 // Alumno se postula a un proyecto aprobado con lugares disponibles.
-// Solo puede tener 3 postulaciones en revisión y ninguna si ya fue aceptado.
+// Solo puede tener MAX_POSTULACIONES postulaciones en revisión y ninguna si ya fue aceptado.
 export const crearPostulacion = async (req, res) => {
   const { vacante_id } = req.body;
 

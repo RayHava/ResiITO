@@ -8,6 +8,7 @@ import readline from 'node:readline';
 import { stdin, stdout } from 'node:process';
 import bcrypt from 'bcryptjs';
 import pool from '../src/config/database.js';
+import config from '../src/config/entorno.js';
 
 const esTerminal = Boolean(stdin.isTTY);
 const rl = readline.createInterface({ input: stdin, output: stdout, terminal: esTerminal });
@@ -53,7 +54,7 @@ if (password.length < 12 || Buffer.byteLength(password, 'utf8') > 72) {
 if (password !== confirmacion) await salirConError('Las contraseñas no coinciden.');
 
 try {
-  const hash = await bcrypt.hash(password, 12);
+  const hash = await bcrypt.hash(password, config.bcryptRondas);
   const { rows } = await pool.query(
     `INSERT INTO usuarios (nombre, correo, password, rol)
      VALUES ($1, $2, $3, 'coordinador')

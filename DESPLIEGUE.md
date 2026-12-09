@@ -44,7 +44,8 @@ Cada servicio tiene su `railway.json`:
 | `JWT_SECRET`    | una clave larga y aleatoria (ver abajo)                  |
 | `FRONTEND_URL`  | `https://${{frontend.RAILWAY_PUBLIC_DOMAIN}}`            |
 | `UPLOADS_DIR`   | `/data/uploads`                                          |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | datos del correo saliente |
+| `BREVO_API_KEY`, `CORREO_REMITENTE`, `CORREO_NOMBRE` | correo saliente por la API de Brevo (recomendado) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | alternativa por SMTP (se ignora si hay `BREVO_API_KEY`) |
 
 Generar `JWT_SECRET` (no reutilices la de desarrollo):
 
@@ -52,9 +53,9 @@ Generar `JWT_SECRET` (no reutilices la de desarrollo):
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
-Sin `SMTP_HOST`, los correos de activación se escriben en los logs del backend
-(sirve para pruebas, no para usuarios reales). Railway restringe el SMTP saliente
-en algunos planes: si los correos no llegan, revisa tu plan.
+Sin `BREVO_API_KEY` ni `SMTP_HOST`, los correos de activación se escriben en los logs
+del backend (sirve para pruebas, no para usuarios reales). Railway bloquea el SMTP
+saliente en varios planes; Brevo envía por HTTPS y no tiene ese problema.
 
 ## 3. Servicio `frontend`
 

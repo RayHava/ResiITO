@@ -16,7 +16,9 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 
 
-const RESIITO_URL = 'https://frontend-production-4bcd4792.up.railway.app';
+// URL de la web que abre la app (EXPO_PUBLIC_RESIITO_URL en el .env).
+// Expo la fija al compilar; en EAS Build se toma del bloque "env" de eas.json.
+const RESIITO_URL = process.env.EXPO_PUBLIC_RESIITO_URL || 'https://resiito.up.railway.app';
 
 const DOMINIO_RESIITO = new URL(RESIITO_URL).hostname;
 

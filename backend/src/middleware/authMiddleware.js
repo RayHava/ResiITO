@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import { query } from '../config/database.js';
+import config from '../config/entorno.js';
 
 export const verificarToken = async (req, res, next) => {
   const authorization = req.headers.authorization;
@@ -14,7 +15,7 @@ export const verificarToken = async (req, res, next) => {
   let datos;
 
   try {
-    datos = jwt.verify(token, process.env.JWT_SECRET, {
+    datos = jwt.verify(token, config.jwtSecret, {
       algorithms: ['HS256']
     });
   } catch {

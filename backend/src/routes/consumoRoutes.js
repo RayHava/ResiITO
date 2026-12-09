@@ -2,6 +2,7 @@ import os from 'node:os';
 import { Router } from 'express';
 import QRCode from 'qrcode';
 import metricas from '../config/metricas.js';
+import config from '../config/entorno.js';
 import { hayFrontend } from '../config/frontend.js';
 import { verificarToken, permitirRoles } from '../middleware/authMiddleware.js';
 
@@ -34,11 +35,11 @@ const VIRTUAL = /vethernet|virtualbox|vmware|vmnet|wsl|docker|hyper-v|loopback|t
  * Si defines URL_PUBLICA en .env (por ejemplo la de un túnel HTTPS) va primero.
  */
 router.get('/acceso', async (req, res) => {
-  const puerto = Number(process.env.PORT || 3000);
+  const puerto = config.puerto;
   const direcciones = [];
 
-  if (process.env.URL_PUBLICA) {
-    direcciones.push({ tipo: 'publica', interfaz: 'URL_PUBLICA', url: process.env.URL_PUBLICA.replace(/\/+$/, '') });
+  if (config.urlPublica) {
+    direcciones.push({ tipo: 'publica', interfaz: 'URL_PUBLICA', url: config.urlPublica });
   }
   const locales = [];
   for (const [interfaz, lista] of Object.entries(os.networkInterfaces())) {

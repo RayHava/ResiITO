@@ -2,6 +2,7 @@
 import multer from 'multer';
 import crypto from 'node:crypto';
 import { carpetaReportes } from '../config/archivos.js';
+import config from '../config/entorno.js';
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -26,6 +27,6 @@ export const subirPDF = multer({
   storage,
   fileFilter,
   limits: {
-    fileSize: 10 * 1024 * 1024
+    fileSize: config.pdfMaxMb * 1024 * 1024
   }
 });

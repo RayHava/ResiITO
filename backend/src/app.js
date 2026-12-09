@@ -2,7 +2,7 @@
 import path from 'node:path';
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
+import config from './config/entorno.js';
 import swaggerUi from 'swagger-ui-express';
 import authRoutes from './routes/authRoutes.js';
 import vacantesRoutes from './routes/vacantesRoutes.js';
@@ -17,18 +17,16 @@ import swaggerSpec from './config/swagger.js';
 import { verificarConexion } from './config/database.js';
 import { medirConsumo } from './middleware/metricasMiddleware.js';
 import { hayFrontend } from './config/frontend.js';
-dotenv.config();
 
 const app = express();
-const PORT = Number(process.env.PORT || 3000);
+const PORT = config.puerto;
 
 // En producción solo el frontend (FRONTEND_URL) puede llamar a la API desde el navegador.
 // Se aceptan varias URL separadas por comas.
-const origenes = (process.env.FRONTEND_URL || '')
-  .split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean);
+const origenes = config.origenesCors;
 
 app.use(cors(
-  process.env.NODE_ENV === 'production' && origenes.length > 0 ? { origin: origenes } : {}
+  config.produccion && origenes.length > 0 ? { origin: origenes } : {}
 ));
 app.use(express.json());
 app.use(medirConsumo);
@@ -80,7 +78,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 // Errores de subida de archivos (multer) y JSON mal formado: responder en JSON
 app.use((error, req, res, next) => {
   if (error?.code === 'LIMIT_FILE_SIZE') {
-    return res.status(400).json({ mensaje: 'El PDF no debe pesar más de 10 MB' });
+    return res.status(400).json({ mensaje: `El PDF no debe pesar más de ${config.pdfMaxMb} MB` });
   }
   if (error?.message === 'Solo se permiten archivos PDF') {
     return res.status(400).json({ mensaje: error.message });

@@ -1,4 +1,4 @@
-const BASE = import.meta.env.VITE_API_URL ?? ''
+import { API_URL as BASE } from './config.js'
 export const CLAVE_TOKEN = 'resiito.token'
 
 export class ApiError extends Error {

@@ -588,6 +588,28 @@ small { font-size: var(--t-nota); color: var(--gris); }
   border-radius: var(--r-hoja);
 }
 
+/* ---------- Descarga de la app ---------- */
+
+.descarga-app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  padding: 1.75rem 2rem;
+  margin-bottom: 3rem;
+}
+.descarga-texto { flex: 1 1 22rem; }
+.descarga-texto .subtitulo { margin-bottom: 0.5rem; }
+.descarga-texto .acciones { margin-top: 1.25rem; }
+.descarga-qr {
+  flex: none;
+  padding: 0.5rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--r-control);
+  background: var(--blanco);
+}
+
 /* ---------- Vacantes ---------- */
 
 .vacantes-cabecera {

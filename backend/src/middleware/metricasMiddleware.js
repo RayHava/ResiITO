@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import metricas, { MODULOS } from '../config/metricas.js';
+import config from '../config/entorno.js';
 
 // Rutas que no se cuentan: el propio panel (si no, al mirarlo inflaría el consumo) y el health check.
 const IGNORAR = (ruta) => ruta.startsWith('/api/consumo') || ruta === '/api/health';
@@ -11,7 +12,7 @@ const usuarioDe = (req) => {
   const auth = req.headers.authorization;
   if (!auth?.startsWith('Bearer ')) return null;
   try {
-    const t = jwt.verify(auth.slice(7), process.env.JWT_SECRET, { algorithms: ['HS256'] });
+    const t = jwt.verify(auth.slice(7), config.jwtSecret, { algorithms: ['HS256'] });
     return t?.id ? { id: t.id, rol: t.rol } : null;
   } catch {
     return null;
@@ -38,7 +39,7 @@ export const medirConsumo = (req, res, next) => {
       metodo: req.method, ruta, status: res.statusCode, ms, usuario, ip: req.ip
     });
 
-    if (process.env.LOG_PETICIONES !== 'false') {
+    if (config.logPeticiones) {
       const quien = usuario ? `${usuario.rol}#${usuario.id}` : 'anónimo';
       console.log(`${new Date().toISOString()} ${req.method} ${ruta} ${res.statusCode} ${Math.round(ms)}ms ${quien}`);
     }

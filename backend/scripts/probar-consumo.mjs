@@ -1,7 +1,9 @@
 // Prueba de integración del panel de consumo. Con el backend encendido:
-//   COORD_CORREO=tu@correo COORD_PASSWORD=tu-clave node scripts/probar-consumo.mjs
+//   node scripts/probar-consumo.mjs
+// Lee PRUEBA_URL, COORD_CORREO y COORD_PASSWORD del .env (o de la línea de comandos).
 // (crea un alumno y una empresa de prueba nuevos en cada corrida)
-const G = process.env.URL || 'http://127.0.0.1:3000';
+import 'dotenv/config';
+const G = process.env.PRUEBA_URL || `http://127.0.0.1:${process.env.PORT || 3000}`;
 const COORD = [process.env.COORD_CORREO, process.env.COORD_PASSWORD];
 if (!COORD[0] || !COORD[1]) { console.error('Define COORD_CORREO y COORD_PASSWORD'); process.exit(1); }
 let ok = 0, mal = 0;

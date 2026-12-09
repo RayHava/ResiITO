@@ -1,14 +1,15 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import pool, { query } from '../config/database.js';
+import config from '../config/entorno.js';
 import { hashToken } from '../utils/tokensCuenta.js';
 import { errorPassword } from '../utils/validaciones.js';
 
 const crearToken = (usuario) => {
   return jwt.sign(
     { id: usuario.id, rol: usuario.rol },
-    process.env.JWT_SECRET,
-    { expiresIn: '2h' }
+    config.jwtSecret,
+    { expiresIn: config.jwtExpira }
   );
 };
 
@@ -118,7 +119,7 @@ export const cambiarPassword = async (req, res) => {
       return res.status(400).json({ mensaje: 'La nueva contraseña debe ser distinta de la actual' });
     }
 
-    const hash = await bcrypt.hash(password_nueva, 12);
+    const hash = await bcrypt.hash(password_nueva, config.bcryptRondas);
     await query('UPDATE usuarios SET password = $1 WHERE id = $2', [hash, req.usuario.id]);
 
     // Un enlace de restablecimiento pendiente ya no tiene sentido
@@ -197,7 +198,7 @@ export const usarEnlace = async (req, res) => {
       return res.status(404).json({ mensaje: ENLACE_INVALIDO });
     }
 
-    const hash = await bcrypt.hash(password, 12);
+    const hash = await bcrypt.hash(password, config.bcryptRondas);
 
     await cliente.query(
       `UPDATE usuarios

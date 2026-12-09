@@ -1,24 +1,32 @@
 import nodemailer from 'nodemailer';
-import dotenv from 'dotenv';
+import config from './entorno.js';
 
-dotenv.config();
+const { correo } = config;
+const puerto = correo.smtpPuerto;
 
-const puerto = Number(process.env.SMTP_PORT || 587);
+// Orden de envío:
+//   1. BREVO_API_KEY → API HTTPS de Brevo (funciona en Railway, que bloquea SMTP en varios planes)
+//   2. SMTP_HOST     → SMTP con nodemailer
+//   3. Ninguno       → el correo se muestra en la consola (desarrollo)
+const BREVO_API_KEY = correo.brevoApiKey;
+const REMITENTE = {
+  email: correo.remitente,
+  name: correo.nombre
+};
 
-// Si no hay SMTP configurado (desarrollo), los correos se muestran en la consola
-const transporte = process.env.SMTP_HOST
+const transporte = !BREVO_API_KEY && correo.smtpHost
   ? nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
+      host: correo.smtpHost,
       port: puerto,
       secure: puerto === 465,
-      auth: process.env.SMTP_USER
-        ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD }
+      auth: correo.smtpUsuario
+        ? { user: correo.smtpUsuario, pass: correo.smtpPassword }
         : undefined
     })
   : null;
 
 export const urlFrontend = (ruta) =>
-  `${(process.env.FRONTEND_URL || 'http://localhost:5173').replace(/\/$/, '')}${ruta}`;
+  `${config.urlFrontend}${ruta}`;
 
 const escapar = (texto) =>
   String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -39,14 +47,38 @@ const plantilla = ({ nombre, parrafo, enlace, boton, nota }) => `
   </div>
 </div>`;
 
+async function enviarConBrevo({ para, asunto, texto, html }) {
+  if (!REMITENTE.email) throw new Error('Falta CORREO_REMITENTE para enviar con Brevo');
+
+  const respuesta = await fetch(correo.brevoApiUrl, {
+    method: 'POST',
+    headers: { 'api-key': BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({
+      sender: REMITENTE,
+      to: [{ email: para }],
+      subject: asunto,
+      textContent: texto,
+      htmlContent: html
+    }),
+    signal: AbortSignal.timeout(correo.timeoutMs)
+  });
+
+  if (!respuesta.ok) {
+    const detalle = await respuesta.text().catch(() => '');
+    throw new Error(`Brevo respondió ${respuesta.status}: ${detalle}`);
+  }
+}
+
 export async function enviarCorreo({ para, asunto, texto, html }) {
+  if (BREVO_API_KEY) return enviarConBrevo({ para, asunto, texto, html });
+
   if (!transporte) {
     console.log(`\n──── Correo (SMTP no configurado) ────\nPara: ${para}\nAsunto: ${asunto}\n\n${texto}\n──────────────────────────────────────\n`);
     return;
   }
 
   await transporte.sendMail({
-    from: process.env.SMTP_FROM || process.env.SMTP_USER,
+    from: correo.smtpFrom,
     to: para,
     subject: asunto,
     text: texto,
